@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morais Solutions - Inovação Digital</title>
+  <meta name="description" content="Criação de sites e sistemas modernos para impulsionar negócios. Soluções tecnológicas com inovação e performance." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; scroll-behavior: smooth; }
+
+    :root {
+      --primary: #007BFF;
+      --secondary: #4F46E5;
+      --dark: #0B0D17;
+      --light: #E5E7EB;
+      --gradient: linear-gradient(90deg, #007BFF, #4F46E5);
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--light);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* LINHAS TECNOLÓGICAS */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 45px;
+      background: rgba(11, 13, 23, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    header.scrolled {
+      padding: 3px 35px;
+      background: rgba(11, 13, 23, 0.95);
+    }
+    header .logo img {
+      height: 95px;
+      width: auto;
+      transition: transform 0.3s ease;
+    }
+    header .logo img:hover {
+      transform: scale(1.07);
+      filter: drop-shadow(0 0 10px var(--primary));
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px; left: 0;
+      width: 0%; height: 2px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    nav a:hover::after { width: 100%; }
+
+    /* SEÇÕES */
+    section { padding: 100px 60px; scroll-margin-top: 80px; position: relative; z-index: 2; }
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at top right, #111320, #0B0D17);
+      overflow: hidden;
+    }
+    .hero h2 {
+      font-size: 3em;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+      max-width: 90%;
+      animation: fadeInDown 1s ease forwards;
+    }
+    .hero p {
+      font-size: 1.2em;
+      max-width: 600px;
+      color: #bfc2ca;
+      margin-bottom: 20px;
+      line-height: 1.5;
+      opacity: 0;
+      animation: fadeInUp 1s ease 0.4s forwards;
+    }
+    .hero a {
+      background: var(--gradient);
+      color: #fff;
+      padding: 14px 35px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 25px;
+      display: inline-block;
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.8s forwards;
+    }
+    .hero a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--primary);
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .servicos, .portfolio, .contato {
+      background: #fff;
+      color: #000;
+      padding-top: 120px;
+      padding-bottom: 60px;
+    }
+
+    h3.section-title {
+      text-align: center;
+      font-size: 2.2em;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 50px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 0 20px;
+    }
+    .card {
+      background: #fff;
+      color: #000;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      padding: 30px;
+      transition: all 0.3s ease;
+      border-top: 4px solid var(--secondary);
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.6s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .card h4 { 
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px; 
+    }
+
+    /* FORM */
+    .form-container {
+      max-width: 600px;
+      margin: auto;
+      background: #f8f9fc;
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.1);
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1em;
+      resize: vertical;
+    }
+    form input:focus, form textarea:focus { border: 1px solid var(--primary); outline: none; }
+    form button {
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      padding: 14px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 200px;
+      display: block;
+      margin: 20px auto 0 auto;
+    }
+    form button:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--primary); }
+
+    footer {
+      background: #0B0D17;
+      color: #bbb;
+      text-align: center;
+      padding: 25px;
+      font-size: 0.9em;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25d366;
+      border-radius: 50%;
+      width: 65px;
+      height: 65px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 0 20px rgba(37, 211, 102, 0.7); }
+    .whatsapp-float img { width: 35px; height: 35px; }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; text-align: center; padding: 6px 20px; }
+      header .logo img { height: 80px; }
+      nav a { margin: 8px; display: inline-block; }
+      section { padding: 80px 25px; }
+      .hero h2 { font-size: 2em; }
+      .whatsapp-float { width: 55px; height: 55px; }
+      .whatsapp-float img { width: 30px; height: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Morais Solutions" loading="lazy" />
+    </div>
+    <nav>
+      <a href="#home">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h2>Transforme sua empresa com tecnologia e inovação</h2>
+    <p>Soluções digitais modernas, seguras e escaláveis para impulsionar o seu negócio.</p>
+    <a href="#contato">Solicitar Orçamento</a>
+  </section>
+
+  <section id="servicos" class="servicos">
+    <h3 class="section-title">Nossos Serviços</h3>
+    <div class="cards">
+      <div class="card"><h4>🌐 Site Institucional</h4><p>Apresente sua empresa com um site moderno e profissional.</p><p><b></b></p></div>
+      <div class="card"><h4>🚀 Landing Page</h4><p>Foco total em conversão e resultados para suas campanhas.</p><p><b></b></p></div>
+      <div class="card"><h4>🧭 Sistema Web</h4><p>Automatize processos e aumente a eficiência da sua empresa.</p><p><b></b></p></div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="portfolio">
+    <h3 class="section-title">Portfólio</h3>
+    <div class="cards">
+      <div class="card"><h4>🍕 Pizzaria</h4><p>Design moderno com cardápio digital e botão WhatsApp.</p></div>
+      <div class="card"><h4>🏥 Clínica Médica</h4><p>Layout limpo e confiável, com agendamento online.</p></div>
+      <div class="card"><h4>🏗️ Construtora</h4><p>Site corporativo com portfólio de obras e formulário de orçamento.</p></div>
+    </div>
+  </section>
+
+  <section id="contato" class="contato">
+    <h3 class="section-title">Solicite um Orçamento</h3>
+    <div class="form-container">
+      <form onsubmit="enviarMensagem(event)">
+        <input type="text" id="nome" placeholder="Seu nome" required />
+        <input type="text" id="empresa" placeholder="Nome da empresa" required />
+        <input type="text" id="telefone" placeholder="WhatsApp" required />
+        <textarea id="mensagem" rows="4" placeholder="Descreva o tipo de site que deseja" required></textarea>
+        <button type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Morais Solutions — Todos os direitos reservados | Desenvolvido por <a href="#">MORAIS SOLUTIONS</a>
+  </footer>
+
+  <a href="https://wa.me/5594984226561" target="_blank" class="whatsapp-float" title="Fale conosco pelo WhatsApp" aria-label="Fale conosco pelo WhatsApp">
+    <img src="WhatsApp-icone.png" alt="WhatsApp" loading="lazy" />
+  </a>
+
+  <script>
+    // WHATSAPP
+    function enviarMensagem(e) {
+      e.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const empresa = document.getElementById("empresa").value.trim();
+      const telefone = document.getElementById("telefone").value.trim();
+      const mensagem = document.getElementById("mensagem").value.trim();
+      if(!nome || !empresa || !telefone || !mensagem) {
+        alert('Por favor, preencha todos os campos.');
+        return;
+      }
+      const texto = `Olá, meu nome é ${nome} da empresa ${empresa}. ${mensagem}. Meu WhatsApp é ${telefone}`;
+      window.open(`https://wa.me/559494984226561?text=${encodeURIComponent(texto)}`, "_blank");
+    }
+
+    // HEADER shrink
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Scroll reveal para cards
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
